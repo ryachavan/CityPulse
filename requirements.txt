@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic>=2.0
+google-generativeai
+requests
+python-dotenv
+python-multipart
+streamlit
+pandas
+Pillow
