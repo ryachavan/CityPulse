@@ -2,11 +2,24 @@
 CityPulse Streamlit Dashboard — complaint submission, map, charts, and AI insights.
 """
 
+import os
+
 import requests
 import streamlit as st
 import pandas as pd
 
-API_BASE = "http://localhost:8000"
+def get_api_base() -> str:
+    """Read the backend URL from Streamlit secrets or environment variables."""
+    try:
+        if "API_BASE" in st.secrets:
+            return st.secrets["API_BASE"]
+    except Exception:
+        pass
+
+    return os.getenv("API_BASE", "http://localhost:8000")
+
+
+API_BASE = get_api_base()
 
 st.set_page_config(
     page_title="CityPulse — Civic Intelligence",
